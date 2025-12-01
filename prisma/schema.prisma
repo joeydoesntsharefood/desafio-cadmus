@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgres"
+  url      = ""
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String?
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Fruit {
+  id        Int      @id @default(autoincrement())
+  name      String
+  color     String
+  price     Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Cord {
+  id        Int      @id @default(autoincrement())
+  
+  fruitName String
+  color     String
+  quantity  Int
+  unitPrice Int
+  total     Int
+  
+  lat       Float
+  lng       Float
+  
+  soldAt    DateTime @default(now())
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
